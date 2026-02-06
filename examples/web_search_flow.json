@@ -1,0 +1,127 @@
+{
+  "id": "flow_web_search_example",
+  "name": "网页搜索示例",
+  "description": "演示如何使用RPA进行网页搜索并获取结果",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "position": { "x": 400, "y": 50 },
+      "data": { "label": "开始" }
+    },
+    {
+      "id": "open_baidu",
+      "type": "command",
+      "position": { "x": 400, "y": 150 },
+      "data": {
+        "label": "打开百度",
+        "commandType": "web.open",
+        "params": {
+          "url": "https://www.baidu.com",
+          "browser": "chromium",
+          "headless": false,
+          "outputVar": "baidu_page"
+        }
+      }
+    },
+    {
+      "id": "wait_search",
+      "type": "command",
+      "position": { "x": 400, "y": 250 },
+      "data": {
+        "label": "等待搜索框",
+        "commandType": "web.wait",
+        "params": {
+          "selector": "#kw",
+          "selectorType": "css",
+          "timeout": 10000,
+          "condition": "visible"
+        }
+      }
+    },
+    {
+      "id": "type_keyword",
+      "type": "command",
+      "position": { "x": 400, "y": 350 },
+      "data": {
+        "label": "输入搜索词",
+        "commandType": "web.type",
+        "params": {
+          "selector": "#kw",
+          "text": "RPA 流程自动化",
+          "selectorType": "css",
+          "clear": true
+        }
+      }
+    },
+    {
+      "id": "click_search",
+      "type": "command",
+      "position": { "x": 400, "y": 450 },
+      "data": {
+        "label": "点击搜索",
+        "commandType": "web.click",
+        "params": {
+          "selector": "#su",
+          "selectorType": "css"
+        }
+      }
+    },
+    {
+      "id": "wait_results",
+      "type": "command",
+      "position": { "x": 400, "y": 550 },
+      "data": {
+        "label": "等待结果",
+        "commandType": "control.wait",
+        "params": {
+          "seconds": 2
+        }
+      }
+    },
+    {
+      "id": "get_first_result",
+      "type": "command",
+      "position": { "x": 400, "y": 650 },
+      "data": {
+        "label": "获取第一条结果",
+        "commandType": "web.getText",
+        "params": {
+          "selector": "#content_left .result:first-child h3",
+          "selectorType": "css",
+          "outputVar": "first_result"
+        }
+      }
+    },
+    {
+      "id": "log_result",
+      "type": "command",
+      "position": { "x": 400, "y": 750 },
+      "data": {
+        "label": "输出结果",
+        "commandType": "control.log",
+        "params": {
+          "message": "搜索结果: {{first_result}}",
+          "level": "INFO"
+        }
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "position": { "x": 400, "y": 850 },
+      "data": { "label": "结束" }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "start", "target": "open_baidu" },
+    { "id": "e2", "source": "open_baidu", "target": "wait_search" },
+    { "id": "e3", "source": "wait_search", "target": "type_keyword" },
+    { "id": "e4", "source": "type_keyword", "target": "click_search" },
+    { "id": "e5", "source": "click_search", "target": "wait_results" },
+    { "id": "e6", "source": "wait_results", "target": "get_first_result" },
+    { "id": "e7", "source": "get_first_result", "target": "log_result" },
+    { "id": "e8", "source": "log_result", "target": "end" }
+  ],
+  "exportTime": "2024-01-28T00:00:00.000Z"
+}

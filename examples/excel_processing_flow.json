@@ -1,0 +1,126 @@
+{
+  "id": "flow_excel_example",
+  "name": "Excel处理示例",
+  "description": "演示如何读取和写入Excel文件",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "position": { "x": 400, "y": 50 },
+      "data": { "label": "开始" }
+    },
+    {
+      "id": "set_file_path",
+      "type": "command",
+      "position": { "x": 400, "y": 150 },
+      "data": {
+        "label": "设置文件路径",
+        "commandType": "data.setVariable",
+        "params": {
+          "name": "excel_path",
+          "value": "data.xlsx",
+          "varType": "string"
+        }
+      }
+    },
+    {
+      "id": "open_excel",
+      "type": "command",
+      "position": { "x": 400, "y": 250 },
+      "data": {
+        "label": "打开Excel",
+        "commandType": "excel.open",
+        "params": {
+          "filePath": "{{excel_path}}",
+          "outputVar": "workbook"
+        }
+      }
+    },
+    {
+      "id": "read_cell_a1",
+      "type": "command",
+      "position": { "x": 400, "y": 350 },
+      "data": {
+        "label": "读取A1单元格",
+        "commandType": "excel.readCell",
+        "params": {
+          "workbookVar": "workbook",
+          "sheetName": "Sheet1",
+          "cell": "A1",
+          "outputVar": "cell_a1"
+        }
+      }
+    },
+    {
+      "id": "log_cell_value",
+      "type": "command",
+      "position": { "x": 400, "y": 450 },
+      "data": {
+        "label": "输出单元格值",
+        "commandType": "control.log",
+        "params": {
+          "message": "A1单元格的值是: {{cell_a1}}",
+          "level": "INFO"
+        }
+      }
+    },
+    {
+      "id": "write_cell",
+      "type": "command",
+      "position": { "x": 400, "y": 550 },
+      "data": {
+        "label": "写入B1单元格",
+        "commandType": "excel.writeCell",
+        "params": {
+          "workbookVar": "workbook",
+          "sheetName": "Sheet1",
+          "cell": "B1",
+          "value": "RPA已处理"
+        }
+      }
+    },
+    {
+      "id": "save_excel",
+      "type": "command",
+      "position": { "x": 400, "y": 650 },
+      "data": {
+        "label": "保存Excel",
+        "commandType": "excel.save",
+        "params": {
+          "workbookVar": "workbook",
+          "filePath": "{{excel_path}}"
+        }
+      }
+    },
+    {
+      "id": "log_complete",
+      "type": "command",
+      "position": { "x": 400, "y": 750 },
+      "data": {
+        "label": "完成日志",
+        "commandType": "control.log",
+        "params": {
+          "message": "Excel处理完成！",
+          "level": "INFO"
+        }
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "position": { "x": 400, "y": 850 },
+      "data": { "label": "结束" }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "start", "target": "set_file_path" },
+    { "id": "e2", "source": "set_file_path", "target": "open_excel" },
+    { "id": "e3", "source": "open_excel", "target": "read_cell_a1" },
+    { "id": "e4", "source": "read_cell_a1", "target": "log_cell_value" },
+    { "id": "e5", "source": "log_cell_value", "target": "write_cell" },
+    { "id": "e6", "source": "write_cell", "target": "save_excel" },
+    { "id": "e7", "source": "save_excel", "target": "log_complete" },
+    { "id": "e8", "source": "log_complete", "target": "end" }
+  ],
+  "exportTime": "2024-01-28T00:00:00.000Z"
+}

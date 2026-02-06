@@ -1,0 +1,109 @@
+{
+  "name": "QQ音乐自动播放",
+  "description": "自动打开QQ音乐并点击播放按钮",
+  "steps": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "开始",
+      "params": {},
+      "description": "流程开始"
+    },
+    {
+      "id": "step_launch_qqmusic",
+      "type": "desktop.launch",
+      "label": "启动QQ音乐",
+      "params": {
+        "app_path": "qqmusic",
+        "arguments": "",
+        "wait_time": 8,
+        "output_window": "qq_window"
+      },
+      "description": "启动QQ音乐应用程序"
+    },
+    {
+      "id": "step_wait_load",
+      "type": "control.wait",
+      "label": "等待窗口加载",
+      "params": {
+        "seconds": 3
+      },
+      "description": "等待QQ音乐窗口完全加载"
+    },
+    {
+      "id": "step_attach_window",
+      "type": "desktop.attach",
+      "label": "绑定QQ音乐窗口",
+      "params": {
+        "window_title": "QQ音乐",
+        "match_mode": "contains",
+        "wait_time": 5,
+        "output_window": "qq_window_obj"
+      },
+      "description": "绑定QQ音乐主窗口"
+    },
+    {
+      "id": "step_wait_element",
+      "type": "control.wait",
+      "label": "等待播放按钮",
+      "params": {
+        "seconds": 2
+      },
+      "description": "等待播放按钮可点击"
+    },
+    {
+      "id": "step_click_play",
+      "type": "desktop.click",
+      "label": "点击播放按钮",
+      "params": {
+        "element_id": "qqmusic_play_button",
+        "window_obj": "auto",
+        "simulate_human": true,
+        "click_method": "single",
+        "mouse_button": "left",
+        "wait_timeout": 10,
+        "delay_after": 1
+      },
+      "description": "点击播放按钮开始播放音乐"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "结束",
+      "params": {},
+      "description": "流程结束"
+    }
+  ],
+  "elementLibrary": [
+    {
+      "id": "qqmusic_play_button",
+      "name": "播放",
+      "selector": "ButtonControl",
+      "selectorType": "desktop",
+      "tagName": "ButtonControl",
+      "elementType": "desktop",
+      "description": "QQ音乐播放控制按钮",
+      "attributes": {
+        "controlType": "ButtonControl",
+        "processName": "QQMusic.exe",
+        "windowTitle": "QQ音乐",
+        "automationId": "",
+        "className": "",
+        "name": "播放"
+      },
+      "locatorSuggestions": [
+        {
+          "type": "control_type",
+          "value": "ButtonControl",
+          "priority": "high"
+        },
+        {
+          "type": "process_name",
+          "value": "QQMusic.exe",
+          "priority": "high"
+        }
+      ]
+    }
+  ],
+  "variables": []
+}

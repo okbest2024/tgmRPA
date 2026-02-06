@@ -1,0 +1,46 @@
+{
+  "id": "flow_1770012030853",
+  "name": "未命名应用",
+  "description": "",
+  "steps": [
+    {
+      "id": "step_1770011987261_n4ifqzvns",
+      "type": "start",
+      "label": "开始",
+      "params": {}
+    },
+    {
+      "id": "step_1770012014325",
+      "type": "desktop.launch",
+      "label": "启动应用",
+      "params": {
+        "app_path": "C:\\Program Files (x86)\\Tencent\\QQMusic\\QQMusic.exe"
+      }
+    },
+    {
+      "id": "step_1770011991876",
+      "type": "desktop.click",
+      "label": "点击元素",
+      "params": {
+        "window_obj": "auto",
+        "element_id": "desktop_el_1770011999540",
+        "click_method": "single",
+        "mouse_button": "left",
+        "click_position": "center",
+        "modifier_key": "none",
+        "wait_timeout": 10,
+        "delay_after": 0,
+        "simulate_human": true,
+        "show_mouse_track": false
+      },
+      "description": ""
+    },
+    {
+      "id": "step_1770011987261_xz5vm1pgq",
+      "type": "end",
+      "label": "结束",
+      "params": {}
+    }
+  ],
+  "exportTime": "2026-02-02T06:00:30.853Z"
+}

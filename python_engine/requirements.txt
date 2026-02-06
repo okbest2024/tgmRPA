@@ -1,0 +1,23 @@
+# RPA Python执行引擎依赖
+pyautogui>=0.9.54
+playwright>=1.38.0
+uiautomation>=2.0.18
+opencv-python>=4.8.1
+pillow>=10.0.1
+pytesseract>=0.3.10
+psutil>=5.9.5
+pynput>=1.7.6
+keyboard>=0.13.5
+mouse>=0.7.1
+numpy>=1.24.3
+pandas>=2.0.3
+openpyxl>=3.1.2
+xlrd>=2.0.1
+requests>=2.31.0
+websockets>=11.0.3
+aiohttp>=3.8.5
+aiofiles>=23.2.1
+pywin32>=306;platform_system=="Windows"
+comtypes>=1.2.0;platform_system=="Windows"
+pygetwindow>=0.0.9
+pyperclip>=1.8.2
